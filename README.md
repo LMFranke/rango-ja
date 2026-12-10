@@ -5,7 +5,7 @@ Projeto desenvolvido para a disciplina **55PPR - Padrões de Projeto** (Engenhar
 ## Integrantes
 
 - Lucas Marschner Franke
-- [Nome completo do segundo integrante]
+- Igor de Pin Faggiani
 
 ## Sobre o Projeto
 
