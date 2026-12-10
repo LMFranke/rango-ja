@@ -1,0 +1,12 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Compilação manual Java
+*.class
+bin/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
