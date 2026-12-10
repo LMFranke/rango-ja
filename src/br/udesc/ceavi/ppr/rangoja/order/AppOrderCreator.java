@@ -15,6 +15,11 @@ public final class AppOrderCreator extends OrderCreator {
     }
 
     @Override
+    public String getChannelName() {
+        return "Aplicativo";
+    }
+
+    @Override
     protected Order instantiateOrder(
             String orderId,
             Customer customer,

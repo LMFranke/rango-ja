@@ -15,6 +15,11 @@ public final class CounterOrderCreator extends OrderCreator {
     }
 
     @Override
+    public String getChannelName() {
+        return "Balcão";
+    }
+
+    @Override
     protected Order instantiateOrder(
             String orderId,
             Customer customer,

@@ -15,6 +15,11 @@ public final class PhoneOrderCreator extends OrderCreator {
     }
 
     @Override
+    public String getChannelName() {
+        return "Telefone";
+    }
+
+    @Override
     protected Order instantiateOrder(
             String orderId,
             Customer customer,

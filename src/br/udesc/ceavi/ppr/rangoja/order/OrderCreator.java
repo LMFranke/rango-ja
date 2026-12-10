@@ -31,6 +31,8 @@ public abstract class OrderCreator {
         return instantiateOrder(orderId, customer, restaurant, items);
     }
 
+    public abstract String getChannelName();
+
     protected PlatformConfig getPlatformConfig() {
         return platformConfig;
     }

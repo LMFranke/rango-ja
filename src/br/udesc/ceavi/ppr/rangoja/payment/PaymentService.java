@@ -4,21 +4,33 @@ import java.util.Objects;
 
 public class PaymentService {
 
+    private final String providerName;
     private final PaymentProcessor processor;
     private final ReceiptGenerator receiptGenerator;
     private final FraudValidator fraudValidator;
 
     public PaymentService(PaymentProviderFactory factory) {
-        Objects.requireNonNull(factory, "Factory cannot be null.");
+        Objects.requireNonNull(factory, "Payment provider factory cannot be null.");
+        this.providerName = factory.getProviderName();
         this.processor = factory.createProcessor();
         this.receiptGenerator = factory.createReceiptGenerator();
         this.fraudValidator = factory.createFraudValidator();
     }
 
-    public String pay(PaymentRequest request) {
-        if (!fraudValidator.isApproved(request)) {
-            throw new IllegalStateException("Pagamento recusado pela análise antifraude.");
+    public String getProviderName() {
+        return providerName;
+    }
+
+    public PaymentExecution pay(PaymentRequest request) {
+        Objects.requireNonNull(request, "Payment request cannot be null.");
+
+        FraudCheckResult fraudCheck = fraudValidator.validate(request);
+        if (!fraudCheck.approved()) {
+            return new PaymentExecution(providerName, fraudCheck, null, null);
         }
-        return receiptGenerator.generate(processor.process(request));
+
+        PaymentResult result = processor.process(request);
+        String receipt = receiptGenerator.generate(request, result);
+        return new PaymentExecution(providerName, fraudCheck, result, receipt);
     }
 }
